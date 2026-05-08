@@ -1,5 +1,10 @@
 import { z } from 'zod';
-import { generateHashtagsSchema, searchHistory } from './schema';
+import {
+  checkWebsiteSchema,
+  generateHashtagsSchema,
+  searchHistory,
+  type WebsiteStatusResult,
+} from './schema';
 
 export const errorSchemas = {
   validation: z.object({
@@ -31,6 +36,18 @@ export const api = {
       path: '/api/hashtags/history',
       responses: {
         200: z.array(z.custom<typeof searchHistory.$inferSelect>()),
+      },
+    },
+  },
+  website: {
+    check: {
+      method: 'POST' as const,
+      path: '/api/website/check',
+      input: checkWebsiteSchema,
+      responses: {
+        200: z.custom<WebsiteStatusResult>(),
+        400: errorSchemas.validation,
+        500: errorSchemas.internal,
       },
     },
   },

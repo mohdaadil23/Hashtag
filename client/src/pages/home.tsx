@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
+import { Link } from "wouter";
 import { api, buildUrl } from "@shared/routes";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -10,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, Search, Copy, Check, Hash, History } from "lucide-react";
+import { Loader2, Search, Copy, Check, Hash, History, Globe2 } from "lucide-react";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 
 export default function Home() {
@@ -63,6 +64,16 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-50 to-pink-50 dark:from-zinc-950 dark:to-zinc-900 p-4 md:p-8">
       <div className="max-w-4xl mx-auto space-y-8">
+        <div className="flex justify-end">
+          <Link
+            href="/check"
+            className="inline-flex items-center gap-2 text-sm font-medium px-3 py-2 rounded-lg border border-sky-200 bg-white/60 backdrop-blur hover:bg-white text-sky-700 dark:border-sky-900/40 dark:bg-zinc-900/60 dark:text-sky-300 transition-colors"
+            data-testid="link-check"
+          >
+            <Globe2 className="h-4 w-4" />
+            Is It Down?
+          </Link>
+        </div>
         <div className="text-center space-y-4">
           <h1 className="text-4xl md:text-6xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-pink-600">
             Instagram Hashtag Generator

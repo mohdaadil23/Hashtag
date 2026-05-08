@@ -33,3 +33,25 @@ export interface HashtagResult {
   allTags: string[];
   categories: HashtagCategory[];
 }
+
+// Website status checker types
+export const checkWebsiteSchema = z.object({
+  url: z
+    .string()
+    .min(1, "URL is required")
+    .max(2048, "URL is too long")
+    .refine((v) => !/\s/.test(v), "URL must not contain spaces"),
+});
+
+export type CheckWebsiteRequest = z.infer<typeof checkWebsiteSchema>;
+
+export interface WebsiteStatusResult {
+  url: string;
+  finalUrl: string;
+  isUp: boolean;
+  httpStatus: number | null;
+  statusText: string | null;
+  responseTimeMs: number;
+  checkedAt: string;
+  error: string | null;
+}
